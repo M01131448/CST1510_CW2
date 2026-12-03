@@ -62,14 +62,30 @@ def delete_user(conn, username):
 
 def register_user(conn, username, password):
     """Add a new user. Returns (True or False, a message)."""
+    # in: raw username from caller
     username = username.strip()
+
+    #empty, return before DB
     if username == "":
         return False, "Username cannot be empty."
+
+    #length checked first
     if len(password) < 8:
         return False, "Password must be at least 8 characters."
+
+    #need one uppercase
+    if not any(c.isupper() for c in password):
+        return False, "Password must contain at least one uppercase letter."
+
+    #need one digit
+    if not any(c.isdigit() for c in password):
+        return False, "Password must contain at least one number."
+
     try:
+        #only a valid password reach hash + insert
         add_user(conn, username, generate_hash(password))
     except sqlite3.IntegrityError:          # the UNIQUE rule on username
+        #DB error returns as message
         return False, "That username is already taken."
     return True, "Registered. You can log in now."
 
