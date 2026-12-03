@@ -62,7 +62,6 @@ def delete_user(conn, username):
 
 def register_user(conn, username, password):
     """Add a new user. Returns (True or False, a message)."""
-    # in: raw username from caller
     username = username.strip()
 
     #empty, return before DB
